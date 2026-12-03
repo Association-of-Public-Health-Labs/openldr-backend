@@ -1,5 +1,11 @@
 const Sequelize = require("sequelize");
 
+// Over the WireGuard tunnel (10.77.0.1) the CDR is reached on port 1433 directly.
+// Naming an instance makes tedious ask SQL Browser on UDP 1434 first, so it is opt-in.
+const instanceOption = process.env.DB_INSTANCE_NAME
+  ? { instanceName: process.env.DB_INSTANCE_NAME }
+  : {};
+
 const reports = new Sequelize(
   process.env.REPORT_DB,
   process.env.REPORT_USER,
@@ -25,7 +31,7 @@ const vldata = new Sequelize(
     dialectOptions: {
       options: {
         requestTimeout: 30000000,
-        instanceName: 'SQLEXPRESS',
+        ...instanceOption,
       },
     },
   }
@@ -41,7 +47,7 @@ const eid = new Sequelize(
     dialectOptions: {
       options: {
         requestTimeout: 30000000,
-        instanceName: 'SQLEXPRESS',
+        ...instanceOption,
       },
     },
   }
@@ -73,7 +79,7 @@ const covid19 = new Sequelize(
     dialectOptions: {
       options: {
         requestTimeout: 30000000,
-        instanceName: 'SQLEXPRESS',
+        ...instanceOption,
       },
     },
   }
@@ -89,7 +95,7 @@ const facilities = new Sequelize(
     dialectOptions: {
       options: {
         requestTimeout: 30000000,
-        instanceName: 'SQLEXPRESS',
+        ...instanceOption,
       },
     },
   }
